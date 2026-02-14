@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des Catégories{% endblock %}
+
+{% block content %}
+<div class="row mb-3">
+    <div class="col">
+        <a href="{% url 'categorie_ajouter' %}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Ajouter une catégorie
+        </a>
+    </div>
+</div>
+
+{% if categories %}
+    <div class="row">
+        <div class="col-12">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Description</th>
+                            <th>Nombre de produits</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for categorie in categories %}
+                            <tr>
+                                <td>{{ categorie.id }}</td>
+                                <td><strong>{{ categorie.nom }}</strong></td>
+                                <td>{{ categorie.description|default:"—"|truncatewords:10 }}</td>
+                                <td>
+                                    <span class="badge bg-info">
+                                        {{ categorie.produits.count }} produit{{ categorie.produits.count|pluralize }}
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <a href="{% url 'categorie_modifier' categorie.id %}" 
+                                           class="btn btn-sm btn-warning" 
+                                           title="Modifier">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a href="{% url 'categorie_supprimer' categorie.id %}" 
+                                           class="btn btn-sm btn-danger" 
+                                           title="Supprimer">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> Aucune catégorie n'a été ajoutée pour le moment.
+        <a href="{% url 'categorie_ajouter' %}">Ajouter la première catégorie</a>
+    </div>
+{% endif %}
+{% endblock %}
